@@ -3,7 +3,7 @@
  * Plugin Name: BuddyPress Favorite Notification
  * Plugin URI: http://www.wbcomdesigns.com/
  * Description: Adds notification for the activity Favorite for the activity user.
- * Version: 1.0.6
+ * Version: 1.1.0
  * Text Domain: bp-fav-notification
  * Author: Wbcom Designs<admin@wbcomdesigns.com>
  * Author URI: http://www.wbcomdesigns.com/
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 	define( 'WB_BP_FAV_NOTIFICATION_NAME', 'Buddypress Favorite Notification' );
-	define( 'WB_BP_FAV_NOTIFICATION_VERSION', '1.0.6' );
+	define( 'WB_BP_FAV_NOTIFICATION_VERSION', '1.1.0' );
 	define( 'WB_BP_FAV_NOTIFICATION_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'WB_BP_FAV_NOTIFICATION_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 	define( 'WB_BP_FAV_NOTIFICATION_UPDATER_ID', 200 );
@@ -68,14 +68,49 @@ if ( ! function_exists( 'bp_fav_noti_plugin_files' ) ) {
 		 * @package   BuddyPress Add Notification
 		 */
 	function bp_fav_noti_plugin_files() {
-		if ( in_array( 'buddypress/bp-loader.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ), true ) ) {
+		if ( class_exists( 'BuddyPress' ) ) {
 			$include_files = array(
 				'include/bpfn-notification.php',
 				'include/class-bpfn-functions.php',
+				'include/class-bpfn-admin-feedback.php',
 			);
 			foreach ( $include_files as $include_file ) {
 				include $include_file;
 			}
 		}
+	}
+}
+
+
+if ( ! function_exists( 'bp_fav_noti_check_requre_plugin' ) ) {
+	add_action( 'admin_init', 'bp_fav_noti_check_requre_plugin' );
+
+	/**
+	 * This function check if buddypress is activated or not and print a notice for admin.
+	 */
+	function bp_fav_noti_check_requre_plugin() {
+		if ( ! class_exists( 'BuddyPress' ) ) {
+			deactivate_plugins( plugin_basename( __FILE__ ) );
+			add_action( 'admin_notices', 'bp_fav_noti_admin_notice' );
+		}
+	}
+}
+
+
+/**
+ * Message print as admin notice.
+ */
+if ( ! function_exists( 'bp_fav_noti_admin_notice' ) ) {
+	function bp_fav_noti_admin_notice() {
+		$plugin            = esc_html__( 'BuddyPress Favorite Notification', 'bp-fav-notification' );
+		$buddypress_plugin = esc_html__( 'BuddyPress', 'bp-fav-notification' );
+
+		echo '<div class="error"><p>';
+		echo sprintf( esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-fav-notification' ), '<strong>' . esc_html( $plugin ) . '</strong>', '<strong>' . esc_html( $buddypress_plugin ) . '</strong>' );
+		echo '</p></div>';
+		if ( isset( $_GET['activate'] ) ) {
+			unset( $_GET['activate'] );
+		}
+
 	}
 }
