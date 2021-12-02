@@ -3,7 +3,7 @@
  * Plugin Name: BuddyPress Favorite Notification
  * Plugin URI: http://www.wbcomdesigns.com/
  * Description: Adds notification for the activity Favorite for the activity user.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Text Domain: bp-fav-notification
  * Author: Wbcom Designs<admin@wbcomdesigns.com>
  * Author URI: http://www.wbcomdesigns.com/
@@ -17,11 +17,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
+if ( ! defined( 'WB_BP_FAV_NOTIFICATION_NAME' ) ) {
 	define( 'WB_BP_FAV_NOTIFICATION_NAME', 'Buddypress Favorite Notification' );
-	define( 'WB_BP_FAV_NOTIFICATION_VERSION', '1.1.0' );
+}
+if ( ! defined( 'WB_BP_FAV_NOTIFICATION_VERSION' ) ) {
+	define( 'WB_BP_FAV_NOTIFICATION_VERSION', '1.2.0' );
+}
+if ( ! defined( 'WB_BP_FAV_NOTIFICATION_PLUGIN_PATH' ) ) {
 	define( 'WB_BP_FAV_NOTIFICATION_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
+}
+if ( ! defined( 'WB_BP_FAV_NOTIFICATION_PLUGIN_URL' ) ) {
 	define( 'WB_BP_FAV_NOTIFICATION_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+}
+if ( ! defined( 'WB_BP_FAV_NOTIFICATION_UPDATER_ID' ) ) {
 	define( 'WB_BP_FAV_NOTIFICATION_UPDATER_ID', 200 );
+}
 
 	// Activation Hook.
 	register_activation_hook( __FILE__, 'wb_bp_fav_notify_activate' );
@@ -97,15 +107,18 @@ if ( ! function_exists( 'bp_fav_noti_check_requre_plugin' ) ) {
 }
 
 
-/**
- * Message print as admin notice.
- */
 if ( ! function_exists( 'bp_fav_noti_admin_notice' ) ) {
+	/**
+	 * Message print as admin notice.
+	 *
+	 * @return void
+	 */
 	function bp_fav_noti_admin_notice() {
 		$plugin            = esc_html__( 'BuddyPress Favorite Notification', 'bp-fav-notification' );
 		$buddypress_plugin = esc_html__( 'BuddyPress', 'bp-fav-notification' );
 
 		echo '<div class="error"><p>';
+		/* translators: %s: */
 		echo sprintf( esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-fav-notification' ), '<strong>' . esc_html( $plugin ) . '</strong>', '<strong>' . esc_html( $buddypress_plugin ) . '</strong>' );
 		echo '</p></div>';
 		if ( isset( $_GET['activate'] ) ) {
