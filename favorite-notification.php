@@ -3,7 +3,7 @@
  * Plugin Name: BuddyPress Favorite Notification
  * Plugin URI: http://www.wbcomdesigns.com/
  * Description: Adds notification for the activity Favorite for the activity user.
- * Version: 1.2.0
+ * Version: 1.2.2
  * Text Domain: bp-fav-notification
  * Author: Wbcom Designs<admin@wbcomdesigns.com>
  * Author URI: http://www.wbcomdesigns.com/
@@ -21,7 +21,7 @@ if ( ! defined( 'WB_BP_FAV_NOTIFICATION_NAME' ) ) {
 	define( 'WB_BP_FAV_NOTIFICATION_NAME', 'Buddypress Favorite Notification' );
 }
 if ( ! defined( 'WB_BP_FAV_NOTIFICATION_VERSION' ) ) {
-	define( 'WB_BP_FAV_NOTIFICATION_VERSION', '1.2.0' );
+	define( 'WB_BP_FAV_NOTIFICATION_VERSION', '1.2.2' );
 }
 if ( ! defined( 'WB_BP_FAV_NOTIFICATION_PLUGIN_PATH' ) ) {
 	define( 'WB_BP_FAV_NOTIFICATION_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
@@ -32,6 +32,9 @@ if ( ! defined( 'WB_BP_FAV_NOTIFICATION_PLUGIN_URL' ) ) {
 if ( ! defined( 'WB_BP_FAV_NOTIFICATION_UPDATER_ID' ) ) {
 	define( 'WB_BP_FAV_NOTIFICATION_UPDATER_ID', 200 );
 }
+
+	require_once __DIR__ . '/vendor/autoload.php';
+	HardG\BuddyPress120URLPolyfills\Loader::init();
 
 	// Activation Hook.
 	register_activation_hook( __FILE__, 'wb_bp_fav_notify_activate' );
@@ -121,9 +124,6 @@ if ( ! function_exists( 'bp_fav_noti_admin_notice' ) ) {
 		/* translators: %s: */
 		echo sprintf( esc_html__( '%1$s is ineffective now as it requires %2$s to be installed and active.', 'bp-fav-notification' ), '<strong>' . esc_html( $plugin ) . '</strong>', '<strong>' . esc_html( $buddypress_plugin ) . '</strong>' );
 		echo '</p></div>';
-		if ( isset( $_GET['activate'] ) ) {
-			unset( $_GET['activate'] );
-		}
 
 	}
 }
