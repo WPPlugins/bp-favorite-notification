@@ -1,0 +1,304 @@
+/**
+ * Favorite Display Styles
+ * BuddyPress Favorite Notification Plugin
+ *
+ * Consumes the shared --bpfn-* design tokens defined in notifications.css
+ * (this stylesheet's registered dependency). The tokens are theme-aware
+ * (BuddyX --bx-color-* vars) and carry dark-appropriate fallbacks under
+ * [data-bx-mode="dark"] / auto + prefers-color-scheme, so the inline
+ * display AND the "who liked this" modal follow the active color mode on
+ * BuddyX AND on Reign (which sets the mode attribute without defining the
+ * --bx-color-* variables).
+ */
+
+/* Favorite Count Display */
+.bpfn-favorite-display {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 0;
+	font-size: 14px;
+	color: var(--bpfn-text-muted);
+	line-height: 1.5;
+}
+
+.bpfn-favorite-icon {
+	color: var(--bpfn-heart);
+	font-size: 16px;
+	line-height: 1;
+}
+
+.bpfn-favorite-text {
+	flex: 1;
+}
+
+.bpfn-favorite-text a.bpfn-user-link {
+	color: var(--bpfn-link);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.bpfn-favorite-text a.bpfn-user-link:hover {
+	text-decoration: underline;
+}
+
+/* Make "X others" clickable link */
+a.bpfn-others-count {
+	color: var(--bpfn-link);
+	text-decoration: none;
+	cursor: pointer;
+	font-weight: 500;
+}
+
+a.bpfn-others-count:hover {
+	text-decoration: underline;
+}
+
+.bpfn-view-all-favorites {
+	background: transparent;
+	border: none;
+	color: var(--bpfn-link);
+	cursor: pointer;
+	font-size: 13px;
+	padding: 0;
+	font-weight: 500;
+}
+
+.bpfn-view-all-favorites:hover {
+	text-decoration: underline;
+}
+
+.bpfn-view-all-favorites:focus {
+	outline: 2px solid var(--bpfn-link);
+	outline-offset: 2px;
+}
+
+/* Modal Overlay */
+.bpfn-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 99999;
+	backdrop-filter: blur(1px);
+}
+
+.bpfn-modal {
+	background: var(--bpfn-surface);
+	color: var(--bpfn-text);
+	border-radius: 8px;
+	border: 1px solid var(--bpfn-border);
+	max-width: 450px;
+	width: 90%;
+	max-height: 80vh;
+	overflow-y: auto;
+	padding: 24px;
+	position: relative;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+	animation: bpfn-modal-slide-up 0.3s ease-out;
+}
+
+@keyframes bpfn-modal-slide-up {
+	from {
+		transform: translateY(20px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+.bpfn-modal-close {
+	position: absolute;
+	top: 16px;
+	inset-inline-end: 16px;
+	background: transparent;
+	border: none;
+	font-size: 28px;
+	cursor: pointer;
+	color: var(--bpfn-text-muted);
+	line-height: 1;
+	padding: 4px 8px;
+	border-radius: 4px;
+	transition: background 0.2s, color 0.2s;
+}
+
+.bpfn-modal-close:hover {
+	background: var(--bpfn-surface-hover);
+	color: var(--bpfn-text);
+}
+
+.bpfn-modal-close:focus {
+	outline: 2px solid var(--bpfn-link);
+	outline-offset: 2px;
+}
+
+/* Modal Content */
+.bpfn-favorites-modal-content h3 {
+	margin: 0 0 20px 0;
+	font-size: 20px;
+	font-weight: 600;
+	color: var(--bpfn-text);
+	padding-inline-end: 40px; /* Space for close button */
+}
+
+.bpfn-favorites-user-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.bpfn-favorite-user-item {
+	margin-bottom: 8px;
+}
+
+.bpfn-favorite-user-item a {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	text-decoration: none;
+	color: var(--bpfn-text);
+	padding: 8px 12px;
+	border-radius: 8px;
+	transition: background 0.2s;
+}
+
+.bpfn-favorite-user-item a:hover {
+	background: var(--bpfn-surface-hover);
+}
+
+.bpfn-favorite-user-item a:focus-visible {
+	outline: 2px solid var(--bpfn-link);
+	outline-offset: 2px;
+}
+
+.bpfn-favorites-more {
+	margin: 12px 0 0;
+	color: var(--bpfn-text-muted);
+	font-size: 13px;
+}
+
+.bpfn-user-avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.bpfn-user-name {
+	font-weight: 500;
+	font-size: 15px;
+}
+
+/* Loading State */
+.bpfn-loading {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--bpfn-text-muted);
+}
+
+.bpfn-loading:after {
+	content: '';
+	display: block;
+	width: 40px;
+	height: 40px;
+	margin: 20px auto 0;
+	border: 4px solid var(--bpfn-border);
+	border-top: 4px solid var(--bpfn-link);
+	border-radius: 50%;
+	animation: bpfn-spin 1s linear infinite;
+}
+
+@keyframes bpfn-spin {
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); }
+}
+
+/* Error State */
+.bpfn-error {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--bx-color-error, #d63638);
+}
+
+/* Body modal open state */
+body.bpfn-modal-open {
+	overflow: hidden;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.bpfn-favorite-display {
+		flex-wrap: wrap;
+		font-size: 13px;
+	}
+
+	.bpfn-modal {
+		max-width: 95%;
+		padding: 20px;
+		max-height: 90vh;
+	}
+
+	.bpfn-favorites-modal-content h3 {
+		font-size: 18px;
+	}
+
+	.bpfn-user-avatar {
+		width: 36px;
+		height: 36px;
+	}
+
+	.bpfn-user-name {
+		font-size: 14px;
+	}
+}
+
+@media (max-width: 480px) {
+	.bpfn-favorite-display {
+		font-size: 12px;
+	}
+
+	.bpfn-favorite-icon {
+		font-size: 14px;
+	}
+
+	.bpfn-modal {
+		width: 100%;
+		height: 100vh;
+		max-height: 100vh;
+		border-radius: 0;
+	}
+
+	.bpfn-favorite-text {
+		word-break: break-word;
+	}
+}
+
+/* BuddyPress Theme Compatibility */
+#buddypress .activity .bpfn-favorite-display {
+	margin-top: 0;
+	padding-top: 8px;
+}
+
+/* BuddyX Theme Specific */
+.buddyx-pro .bpfn-favorite-display {
+	padding: 12px 0;
+}
+
+/* Animation for new favorites */
+@keyframes bpfn-pulse {
+	0%, 100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.1);
+	}
+}
+
+.bpfn-favorite-icon.pulse {
+	animation: bpfn-pulse 0.3s ease-in-out;
+}
