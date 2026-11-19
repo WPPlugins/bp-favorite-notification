@@ -49,9 +49,9 @@ class BPFN_Module_Notifications {
 			'activity_post'    => array(
 				'labels'        => array(
 					/* translators: %s: User display name. */
-					'single'   => __( '%s favorited your activity', 'buddypress-favorite-notification' ),
+					'single'   => __( '%s liked your activity', 'buddypress-favorite-notification' ),
 					/* translators: %d: Number of people. */
-					'multiple' => _n_noop( '%d person favorited your activity', '%d people favorited your activity', 'buddypress-favorite-notification' ),
+					'multiple' => _n_noop( '%d person liked your activity', '%d people liked your activity', 'buddypress-favorite-notification' ),
 				),
 				'action_prefix' => 'fav_notify',
 				'css_type'      => 'favorite',
@@ -59,9 +59,9 @@ class BPFN_Module_Notifications {
 			'activity_comment' => array(
 				'labels'        => array(
 					/* translators: %s: User display name. */
-					'single'   => __( '%s favorited your comment', 'buddypress-favorite-notification' ),
+					'single'   => __( '%s liked your comment', 'buddypress-favorite-notification' ),
 					/* translators: %d: Number of people. */
-					'multiple' => _n_noop( '%d person favorited your comment', '%d people favorited your comment', 'buddypress-favorite-notification' ),
+					'multiple' => _n_noop( '%d person liked your comment', '%d people liked your comment', 'buddypress-favorite-notification' ),
 				),
 				'action_prefix' => 'fav_comment_notify',
 				'css_type'      => 'favorite_comment',
@@ -86,6 +86,11 @@ class BPFN_Module_Notifications {
 	 * @param int $user_id     The user who favorited.
 	 */
 	public function add_favorite_notification( $activity_id, $user_id ) {
+		// BuddyPress only loads its notifications API while the component is on.
+		if ( ! bp_is_active( 'notifications' ) ) {
+			return;
+		}
+
 		$activity = new BP_Activity_Activity( $activity_id );
 		if ( empty( $activity->id ) || (int) $activity->user_id === (int) $user_id ) {
 			return;
@@ -132,6 +137,10 @@ class BPFN_Module_Notifications {
 	 * @param int $user_id     The user who unfavorited.
 	 */
 	public function remove_favorite_notification( $activity_id, $user_id ) {
+		if ( ! bp_is_active( 'notifications' ) ) {
+			return;
+		}
+
 		BP_Notifications_Notification::delete(
 			array(
 				'item_id'           => $activity_id,
